@@ -1,0 +1,46 @@
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <h1>My Delivery Tracker</h1>
+        <button onclick="Delivery()">Save Order</button>
+        <button onclick="noDelivery()">Start Delivery</button>
+        <div> JSON Text:<span id="json-text"></span></div>
+        <div> Loaded Item:<span id="loaded-item"></span></div>
+        <div>  Loaded Price:<span id=" loaded-Price"></span></div>
+        <div> status :<span id="status"></span></div>
+        <div> Result:<span id="result"></span></div>
+        <script>
+            let order={item:"Burger",price:6, shop:"MCDONALDS"};
+            function Delivery(){
+                let jsonText=JSON.stringify(order);
+                 let loadedorder=JSON.parse(jsonText);
+                document.getElementById("json-text").innerHTML=jsontext;
+                 document.getElementById("loaded-item").innerHTML=loadedorder.item;
+                  document.getElementById("loaded-Price").innerHTML=loadedorder.price;
+
+            }
+            function delay(m5){
+                return new Promise(function(resolve){
+                    setTimeout(resolve,m5);
+                    
+                });
+            }
+            async function noDelivery(){
+                document.getElementById("result").innerHTML="";
+                 document.getElementById("status").innerHTML="Order recieved!";
+                 setTimeout(function(){
+                     document.getElementById("status").innerHTML="order is being Prepared!";
+                 },1000);
+                 await delay(3000);
+                  document.getElementById("status").innerHTML="order is out for deivery!";
+                  await delay(2000);
+                   document.getElementById("result").innerHTML="order arrived!";
+
+            }
+                
+            
+        </script>
+    </body>
+</html>
